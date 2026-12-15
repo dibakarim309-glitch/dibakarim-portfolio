@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import "./App.css";
+import InfoPages from "./InfoPages";
+import PortfolioPages from "./PortfolioPages";
 
 const roles = [
   "Software Engineer",
@@ -37,6 +39,19 @@ function App() {
   }, []);
 
   const closeMenu = () => setMenuOpen(false);
+  const currentPath = window.location.pathname.replace(/\/+$/, "");
+  const infoRoutes = ["/privacy", "/cookies", "/partnerships"];
+
+  if (infoRoutes.includes(currentPath)) {
+    return <InfoPages page={currentPath.slice(1) as "privacy" | "cookies" | "partnerships"} />;
+  }
+
+  const portfolioRoutes = ["about", "services", "skills", "projects", "contact"];
+  const requestedPage = currentPath.startsWith("/") ? currentPath.slice(1) : currentPath;
+
+  if (portfolioRoutes.includes(requestedPage)) {
+    return <PortfolioPages page={requestedPage} />;
+  }
 
   return (
     <div className="site-shell">
@@ -60,11 +75,19 @@ function App() {
         </button>
 
         <nav className={menuOpen ? "navigation navigation-open" : "navigation"}>
-          {["Home", "About", "Services", "Skills", "Projects", "Contact"].map((item) => (
-            <a key={item} href={`#${item.toLowerCase()}`} onClick={closeMenu}>
-              {item}
-            </a>
-          ))}
+          {["Home", "About", "Services", "Skills", "Projects", "Why Choose", "FAQs", "Contact"].map((item) => {
+            const pageLinks: Record<string, string> = {
+              Home: "/",
+              About: "/about",
+              Services: "/services",
+              Skills: "/skills",
+              Projects: "/projects",
+              Contact: "/contact",
+            };
+            const destination = pageLinks[item] ||
+              `#${item === "Why Choose" ? "why-choose" : item.toLowerCase()}`;
+            return <a key={item} href={destination} onClick={closeMenu}>{item}</a>;
+          })}
           <a className="nav-contact" href="#contact" onClick={closeMenu}>Let's talk <span>↗</span></a>
         </nav>
       </header>
@@ -153,6 +176,31 @@ function App() {
           </div>
         </section>
 
+        <section className="section-wrap why-section" id="why-choose">
+
+          <div className="section-heading">
+
+            <span className="section-index">02 / WHY WORK WITH ME</span>
+
+            <h2>Good ideas deserve<br /><span className="accent">thoughtful execution.</span></h2>
+
+          </div>
+
+          <div className="why-grid">
+
+            <article><span>01</span><h3>Practical problem-solving</h3><p>I focus on understanding the problem first, then exploring technology that can provide a useful solution.</p></article>
+
+            <article><span>02</span><h3>Continuous learning</h3><p>I keep developing my skills through independent study, experimentation and building real projects.</p></article>
+
+            <article><span>03</span><h3>Curiosity and innovation</h3><p>I'm interested in exploring new ideas, from software engineering to artificial intelligence and security.</p></article>
+
+            <article><span>04</span><h3>Open collaboration</h3><p>I value clear communication, shared learning and working with people who bring different perspectives.</p></article>
+
+          </div>
+
+        </section>
+
+
         <section className="section-wrap services-section" id="services">
           <div className="section-heading">
             <span className="section-index">02 / WHAT I DO</span>
@@ -230,6 +278,78 @@ function App() {
           <p className="project-note">More projects will be added as they are ready to share.</p>
         </section>
 
+        <section className="section-wrap technology-section" id="technology">
+
+          <div className="section-heading">
+
+            <span className="section-index">05 / PEOPLE & TECHNOLOGY</span>
+
+            <h2>Innovation happens<br /><span className="accent">together.</span></h2>
+
+          </div>
+
+          <p className="section-intro">Technology grows through curiosity, teamwork, shared knowledge and communities that turn ideas into reality.</p>
+
+          <div className="technology-gallery">
+
+            <figure className="technology-photo technology-photo-wide">
+
+              <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=80" alt="A team collaborating around a table in a modern workspace" loading="lazy" />
+
+              <figcaption>COLLABORATION / SHARED IDEAS</figcaption>
+
+            </figure>
+
+            <figure className="technology-photo">
+
+              <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80" alt="Colleagues working together on a project" loading="lazy" />
+
+              <figcaption>TEAMWORK / BUILDING TOGETHER</figcaption>
+
+            </figure>
+
+            <figure className="technology-photo">
+
+              <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=80" alt="Professionals sharing ideas during a team meeting" loading="lazy" />
+
+              <figcaption>COMMUNITY / KNOWLEDGE SHARING</figcaption>
+
+            </figure>
+
+          </div>
+
+        </section>
+
+
+        <section className="section-wrap faq-section" id="faqs">
+
+          <div className="section-heading">
+
+            <span className="section-index">06 / COMMON QUESTIONS</span>
+
+            <h2>Questions worth<br /><span className="accent">answering.</span></h2>
+
+          </div>
+
+          <div className="faq-list">
+
+            <details><summary>What kind of work do you do?</summary><p>I work across website development, web applications, software engineering and technology projects. I also explore cybersecurity and artificial intelligence.</p></details>
+
+            <details><summary>Are you available for freelance projects?</summary><p>I'm open to discussing suitable freelance projects, collaborations and professional opportunities. Share your requirements so we can see whether it's a good fit.</p></details>
+
+            <details><summary>Can you work with clients outside Kenya?</summary><p>Yes. I'm based in Kenya and welcome conversations about remote projects and international collaboration.</p></details>
+
+            <details><summary>How can I discuss a project with you?</summary><p>Use the contact section to reach me through WhatsApp or email. Include a short description of your idea, goals and expected timeline.</p></details>
+
+            <details><summary>Do you work with teams and organisations?</summary><p>Yes. I'm interested in working with developers, businesses, startups and technology communities on useful projects.</p></details>
+
+            <details><summary>Can I propose a partnership?</summary><p>Absolutely. Visit the Partnerships page and contact me with details about your organisation and the opportunity.</p></details>
+
+          </div>
+
+        </section>
+
+
         <section className="contact-section" id="contact">
           <div className="section-wrap contact-inner">
             <span className="section-index">05 / GET IN TOUCH</span>
@@ -260,6 +380,11 @@ function App() {
         <a className="brand" href="#home"><span className="brand-mark">D<span>.</span></span>Dibakarim<span className="brand-muted">@penguin</span></a>
         <span>LEARN. BUILD. INNOVATE.</span>
         <span>© {new Date().getFullYear()} Dibakarim</span>
+        <nav className="footer-links" aria-label="Legal and partnership links">
+          <a href="/privacy">Privacy</a>
+          <a href="/cookies">Cookies</a>
+          <a href="/partnerships">Partnerships</a>
+        </nav>
       </footer>
 
       <a
