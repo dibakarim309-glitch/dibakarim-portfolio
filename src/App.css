@@ -516,19 +516,21 @@ section:not(.hero) { padding-top: 110px; padding-bottom: 110px; border-top: 1px 
   }
 }
 
-/* Visible cinematic background animation */
+/* Optimized cinematic background: static image, no continuous repaint */
 .portfolio-page::before {
-  animation: portfolioBackgroundZoom 22s ease-in-out infinite alternate !important;
-  will-change: transform;
+  animation: none !important;
+  transform: none;
+  will-change: auto;
 }
 
 .portfolio-page .ambient {
-  opacity: 0.55;
-  animation: ambientDrift 12s ease-in-out infinite alternate;
+  opacity: 0.20;
+  animation: none !important;
+  will-change: auto;
 }
 
 .portfolio-page .ambient-two {
-  animation-delay: -6s;
+  animation: none !important;
 }
 
 @keyframes ambientDrift {
