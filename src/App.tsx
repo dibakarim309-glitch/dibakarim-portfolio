@@ -3,6 +3,13 @@ import "./App.css";
 import InfoPages from "./InfoPages";
 import PortfolioPages from "./PortfolioPages";
 
+const heroPhrases = [
+  "WELCOME TO MY DIGITAL WORLD.",
+  "I BUILD DIGITAL EXPERIENCES.",
+  "TURNING IDEAS INTO REALITY.",
+  "BUILDING THE FUTURE WITH CODE.",
+];
+
 const roles = [
   "Software Engineer",
   "Web Developer",
@@ -29,6 +36,10 @@ const services = [
 function App() {
   const [roleIndex, setRoleIndex] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [typedText, setTypedText] = useState("");
+  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [nameTyped, setNameTyped] = useState("");
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -37,6 +48,41 @@ function App() {
 
     return () => window.clearInterval(timer);
   }, []);
+
+
+  useEffect(() => {
+    const phrase = heroPhrases[phraseIndex];
+    const typingComplete = typedText === phrase;
+    const typingEmpty = typedText.length === 0;
+
+    const delay = typingComplete ? 1500 : isDeleting ? 45 : 85;
+
+    const timer = window.setTimeout(() => {
+      if (!isDeleting && !typingComplete) {
+        setTypedText(phrase.slice(0, typedText.length + 1));
+      } else if (!isDeleting && typingComplete) {
+        setIsDeleting(true);
+      } else if (isDeleting && !typingEmpty) {
+        setTypedText(phrase.slice(0, typedText.length - 1));
+      } else {
+        setIsDeleting(false);
+        setPhraseIndex((current) => (current + 1) % heroPhrases.length);
+      }
+    }, delay);
+
+    return () => window.clearTimeout(timer);
+  }, [typedText, phraseIndex, isDeleting]);
+
+  useEffect(() => {
+    const name = "Dibakarim";
+    if (nameTyped.length >= name.length) return;
+
+    const timer = window.setTimeout(() => {
+      setNameTyped(name.slice(0, nameTyped.length + 1));
+    }, 160);
+
+    return () => window.clearTimeout(timer);
+  }, [nameTyped]);
 
   const closeMenu = () => setMenuOpen(false);
   const currentPath = window.location.pathname.replace(/\/+$/, "");
@@ -94,15 +140,29 @@ function App() {
 
       <main>
         <section className="hero section-wrap" id="home">
-          <div className="hero-copy">
+          <div className="hero-background-slideshow" aria-hidden="true">
+            <div className="hero-background-slide slide-one" />
+            <div className="hero-background-slide slide-two" />
+            <div className="hero-background-slide slide-three" />
+            <div className="hero-background-slide slide-four" />
+            <div className="hero-background-slide slide-five" />
+            <div className="hero-background-overlay" />
+          </div>         
+ <div className="hero-copy">
             <div className="availability">
               <span className="status-dot" />
               OPEN TO OPPORTUNITIES
             </div>
 
             <p className="eyebrow">HELLO, WORLD. I'M</p>
+            <div className="hero-typewriter" aria-live="polite">
+              <span>{typedText}</span><span className="hero-typewriter-cursor">|</span>
+            </div>
             <h1>
-              Dibakarim<span className="accent">.</span>
+              <span className="typed-name">
+                {nameTyped}<span className="name-typing-cursor">|</span>
+                {nameTyped.length === 9 && <span className="accent">.</span>}
+              </span>
               <br />
               <span className="outline-text">Building the future</span>
             </h1>
