@@ -1148,3 +1148,32 @@ section:not(.hero) { padding-top: 110px; padding-bottom: 110px; border-top: 1px 
     opacity: .68;
   }
 }
+
+/* FIX: Keep mobile portfolio navigation above page content */
+@media (max-width: 650px) {
+  .portfolio-page .site-header {
+    position: relative;
+    z-index: 100;
+  }
+
+  .portfolio-page .navigation.navigation-open {
+    z-index: 101;
+    max-height: calc(100dvh - 110px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #05111f;
+    gap: 0;
+  }
+
+  .portfolio-page .navigation.navigation-open a {
+    display: block;
+    padding: 15px 10px;
+    border-bottom: 1px solid rgba(120, 190, 220, .18);
+    font-size: 14px;
+  }
+
+  .portfolio-page .navigation.navigation-open .nav-contact {
+    margin-top: 12px;
+    text-align: center;
+  }
+}
